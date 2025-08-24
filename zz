@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ตัวอักษรค่อย ๆ โผล่</title>
+  <style>
+    body {
+      background: #111;
+      color: #00ffcc;
+      font-size: 32px;
+      font-family: monospace;
+      text-align: center;
+      margin-top: 100px;
+    }
+  </style>
+</head>
+<body>
+  <div id="text"></div>
+
+  <script>
+    let message = "สวัสดีครับ นี่คือเว็บแรกที่ตัวอักษรค่อย ๆ ปรากฏ!"; // ข้อความที่อยากให้แสดง
+    let speed = 100; // หน่วงเวลา (มิลลิวินาที) ยิ่งน้อย ยิ่งเร็ว
+    let i = 0;
+
+    function typeWriter() {
+      if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    typeWriter(); // เริ่มทำงาน
+  </script>
+</body>
+</html>
